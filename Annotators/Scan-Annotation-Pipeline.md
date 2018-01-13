@@ -1,0 +1,35 @@
+The SSTK provides the annotation tools used for [[semantic segmentation labeling|Semantic-Segmentation-Labeler]] of the [ScanNet](http://scan-net.org) and [Matterport3D](https://github.com/niessner/Matterport) datasets.  For ScanNet, we also provide an interface for [[aligning 3D CAD models|Scan Model Aligner]] to the reconstructed scan.
+
+An overview of the architecture of the annotation pipeline for ScanNet is shown below.
+
+[[/images/scan-annotation-tools-overview.png]]
+
+### Preparing your assets for annotation
+Please see [[Preparing assets for annotation]] for how to prepare your assets for annotation.
+
+Below are some details of the input required for annotating scans.
+
+#### Semantic segmentation of scans (3D Reconstructions)
+
+The input is a reconstruction scan `.ply` that has been pre-segmented.
+
+If you have a ply format mesh of the scan, use the [ScanNet Segmentator](https://github.com/ScanNet/ScanNet/tree/master/Segmentator) to create a vertex-based segmentation using Felzenswalb and Huttenlocher's [*Graph Based Image Segmentation*](https://cs.brown.edu/~pff/segment/index.html) algorithm on computed mesh normals.
+
+Once you have those, you can update the `Basic` metadata json example to point to them (see `formats[0].path` and `surfaces.file`).  The asset should be ready for semantic segmentation annotation.
+
+To test access, substitute for the `modelId` URL parameter with your assetId (`<yourAssetName.assetId>`) in this URL: http://localhost:8010/segment-annotator-single?modelId=nyuv2.office_0001c
+
+For exporting the semantic segmentation annotations with `ssc/export-annotated-ply.js`, the `segment-annotations-manual` field for the `basic` example specifies the following: `segment-annotations-manual.files.segments` for the over-segmentation and the `segment-annotations-manual.files.segmentGroups` for the annotated semantic segmentation. 
+
+#### Scan model alignment
+For retrieving 3D CAD models and aligning them to your scan, you will first need to have a semantic segmentation.
+This can either be output from the manual semantic segmentation (above) or automatically generated segmentation.
+The semantic segmentation is specified in json format as described in [[Segment Annotation Formats]].    
+
+Which semantic segmentation is used is specified as the 'segmentType' and `segmentAnnotationId` parameter to the scan model aligner.  When the `segmentAnnotationId` is specified, it is taken directly from the database. The segmentation used is determined by the `segmentType` field.  See [[Scan Model Aligner]] for more details on the scan model aligner UI.
+
+A precomputed semantic segmentation can also be specified - this is also determined by the `segmentType` field (without any `segmentAnnotationId` specified).  The precomputed semantic segmentation can be specified as two separate files (one for the initial over-segmentation, and one for the annotation) or as one combined file (see NYUv2 `surfaces` example).
+
+The `scan-model-alignments` field for the `basic` example specifies the URLs for fetching list of annotated asset ids (`annotatedAssetIds`) and annotation ids for a given asset (`annId`) for exporting the scan model alignments. 
+
+
