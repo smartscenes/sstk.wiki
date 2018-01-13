@@ -1,5 +1,15 @@
 The SSTK provides the annotation tools used for [[semantic segmentation labeling|Semantic-Segmentation-Labeler]] of the [ScanNet](http://scan-net.org) and [Matterport3D](https://github.com/niessner/Matterport) datasets.  For ScanNet, we also provide an interface for [[aligning 3D CAD models|Scan Model Aligner]] to the reconstructed scan.
 
+If you use either the semantic segmentation labeler or the scan to CAD model aligner, please cite:
+```
+@inproceedings{dai2017scannet,
+    title={ScanNet: Richly-annotated 3D Reconstructions of Indoor Scenes},
+    author={Dai, Angela and Chang, Angel X. and Savva, Manolis and Halber, Maciej and Funkhouser, Thomas and Nie{\ss}ner, Matthias},
+    booktitle = {Proc. Computer Vision and Pattern Recognition (CVPR), IEEE},
+    year = {2017}
+}
+```
+
 An overview of the architecture of the annotation pipeline for ScanNet is shown below.
 
 [[/images/scan-annotation-tools-overview.png]]
