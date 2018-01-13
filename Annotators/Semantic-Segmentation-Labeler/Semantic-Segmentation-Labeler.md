@@ -1,5 +1,15 @@
 This is the annotation tool for labeling a surface mesh segmentation with semantic labels.  It is used to label reconstructed scans for the ScanNet and Matterport3D projects.
 
+If you use this annotation tool, please cite:
+```
+@inproceedings{dai2017scannet,
+    title={ScanNet: Richly-annotated 3D Reconstructions of Indoor Scenes},
+    author={Dai, Angela and Chang, Angel X. and Savva, Manolis and Halber, Maciej and Funkhouser, Thomas and Nie{\ss}ner, Matthias},
+    booktitle = {Proc. Computer Vision and Pattern Recognition (CVPR), IEEE},
+    year = {2017}
+}
+```
+
 If you have a ply format mesh of the scan, use the [ScanNet Segmentator](https://github.com/ScanNet/ScanNet/tree/master/Segmentator) to create a vertex-based segmentation using Felzenswalb and Huttenlocher's [*Graph Based Image Segmentation*](https://cs.brown.edu/~pff/segment/index.html) algorithm on computed mesh normals.  See [[Preparing assets for annotation]] for how to prepare your assets.
 
 See [[Segment Annotation Interface]] for details on the annotation UI and [[Segment Annotation Server API]] on how to view/retrieve the annotations from the server and [[Segment Annotation Data Model]] the details of the data model. 
