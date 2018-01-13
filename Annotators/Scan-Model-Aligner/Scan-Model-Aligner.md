@@ -1,5 +1,15 @@
 Annotation tool for retrieving and aligning models to a scan.
 
+If you use this annotation tool, please cite:
+```
+@inproceedings{dai2017scannet,
+    title={ScanNet: Richly-annotated 3D Reconstructions of Indoor Scenes},
+    author={Dai, Angela and Chang, Angel X. and Savva, Manolis and Halber, Maciej and Funkhouser, Thomas and Nie{\ss}ner, Matthias},
+    booktitle = {Proc. Computer Vision and Pattern Recognition (CVPR), IEEE},
+    year = {2017}
+}
+```
+
 Example: http://localhost:8010/scans/scan-model-aligner?modelId=nyuv2.bedroom_0020
 
 1. Click on an object to retrieve and align a model to the object
