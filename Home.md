@@ -13,7 +13,7 @@ The scene toolkit provides
 
 2. Various web-based annotation interfaces for annotating models and scenes
   
-   [[Segment Annotator|Segment-Annotator]]
+   [[Semantic Segmentation Labeler|Semantic-Segmentation-Labeler]]
    [[Scan Model Aligner|Scan-Model-Aligner]]
 
    [[[/images/segment-annotator/SegmentAnnotator.png | height=100px]]](Segment-Annotator)
