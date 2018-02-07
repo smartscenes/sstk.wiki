@@ -37,7 +37,7 @@ To get a list of annotations:
 http://localhost:8010/scans/segment-annotations/list?taskMode=fixup
 
 * Get list of annotations from condition `batch1` or `batch2`
-http://localhost:8010/scans/segment-annotations/list?condition[0]=batch1&condition[1]=sbatch2
+http://localhost:8010/scans/segment-annotations/list?condition[0]=batch1&condition[1]=batch2
 
 * Get list of annotations with label `dishwasher`
 http://localhost:8010/scans/segment-annotations/list?label=dishwasher
