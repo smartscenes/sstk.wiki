@@ -22,6 +22,18 @@ See [[Segment Annotation Interface]] for details on the annotation UI and [[Segm
 4. If judged bad by a reviewer, annotation is rejected, and scan is put back into queue for annotation
 5. Annotations for scan is aggregated
 
+## Specifying Task Configuration
+Task configurations are stored in [server/proj/scannet/tasks/segment_annotation](https://github.com/smartscenes/sstk/blob/dev/server/proj/scannet/tasks/segment_annotation)
+
+You also need to update the default configuration [server/proj/scannet/tasks/segment_annotation/default.config.yml](https://github.com/smartscenes/sstk/blob/dev/server/proj/scannet/tasks/segment_annotation/default.config.yml)
+to point to the assets you want to annotate by updating the following fields:
+```
+scansToAnnotate: <filename of your file with list of scans that you people to annotate>
+idPrefix: <your asset source>
+```
+
+You can also specify separate configurations by updating [server/proj/scannet/tasks/segment_annotation/index.js](https://github.com/smartscenes/sstk/blob/dev/server/proj/scannet/tasks/segment_annotation/index.js) and specifying `condition=<configName>` to match the configuration in the url parameters to `segment-annotator-single`.
+
 ## Task Interface
 
 Webpage http://localhost:8010/scans/segment-annotator-single?condition=manual&userId=username&taskMode=new&modelId=xxx.yyy
