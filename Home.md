@@ -1,3 +1,7 @@
+The latest release is 0.5.0.  This is a preliminary release without the ScanNet annotation tools.
+
+Please use the [dev branch](https://github.com/smartscenes/sstk/tree/dev) if you are interested in using the ScanNet annotation tools.
+
 [![Build Status](https://magnum.travis-ci.com/stanford-gfx/scene-toolkit.svg?token=8RVRmJozQq88yQ5Apd6g&branch=master)](https://magnum.travis-ci.com/stanford-gfx/scene-toolkit)
 
 [![wercker status](https://app.wercker.com/status/217f6e4a4cc2f172fcae397478b54b70/m "wercker status")](https://app.wercker.com/project/bykey/217f6e4a4cc2f172fcae397478b54b70)
