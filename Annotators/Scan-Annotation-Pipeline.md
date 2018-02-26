@@ -27,6 +27,13 @@ If you have a ply format mesh of the scan, use the [ScanNet Segmentator](https:/
 
 Once you have those, you can update the `Basic` metadata json example to point to them (see `formats[0].path` and `surfaces.file`).  The asset should be ready for semantic segmentation annotation.
 
+You also need to update [server/proj/scannet/tasks/segment_annotation/default.config.yml](https://github.com/smartscenes/sstk/blob/dev/server/proj/scannet/tasks/segment_annotation/default.config.yml)
+to point to the assets you want to annotate by updating the following fields:
+```
+scansToAnnotate: <filename of your file with list of scans that you people to annotate>
+idPrefix: <your asset source>
+```
+
 To test access, substitute for the `modelId` URL parameter with your assetId (`<yourAssetName.assetId>`) in this URL: http://localhost:8010/scans/segment-annotator-single?modelId=nyuv2.office_0001c
 
 For exporting the semantic segmentation annotations with `ssc/export-annotated-ply.js`, the `segment-annotations-manual` field for the `basic` example specifies the following: `segment-annotations-manual.files.segments` for the over-segmentation and the `segment-annotations-manual.files.segmentGroups` for the annotated semantic segmentation. 
