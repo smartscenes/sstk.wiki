@@ -66,6 +66,7 @@ http://localhost:8010/scans/segment-annotations/aggregated?annId=6415
 ## Exporting annotations
 
 Use `ssc/export-annotated-plys.js` to export annotations as `ply` files with vertex colors and annotations.
+Replace `NODE_BASE_URL=http://localhost:8010` with link to appropriate server.
 
 ```
 NODE_BASE_URL=http://localhost:8010 ./export-annotated-ply.js --id bedroom_0065  --source nyuv2 --ann_type raw -n 1 --label_mapping data/nyuv2-scannet-labels-mpr40.combined.tsv --outlabels labels.csv
