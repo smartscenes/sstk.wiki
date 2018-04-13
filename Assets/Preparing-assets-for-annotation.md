@@ -37,9 +37,9 @@ Regardless of what you are trying to annotate, the most important step is to mak
    
    If you skip this step, then your assets won't have a preview picture 
     (e.g. the view in step 5 will have a blank space)
-4. Update `server/app/routes/proxy-rules.js` so your assets are available on the server.
+4. Symlink your data so it resides under `server/static` or update `server/app/routes/proxy-rules.js` so your assets are available on the server.
 
-   This is only necessary if your assets is externally hosted.  You can skip this step if you put your
+   This is only necessary if your assets is externally hosted.  You can skip this step if you already put your
    assets under `server/static`.
 5. Create view to browse your assets.
 
