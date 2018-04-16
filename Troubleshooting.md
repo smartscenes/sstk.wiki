@@ -1,3 +1,5 @@
+## Troubleshooting Web-based STK applications
+
 ### Chrome
 
 #### Annotator/viewer is very slow or doesn't work
@@ -15,13 +17,25 @@ To debug what is going wrong in Chrome, you should use the developer tools:
     (see https://developers.google.com/web/tools/chrome-devtools/console)
 3. Please right click on the panel and click "Save as..." to save a log (see bottom of above link) that you can send to the STK team.
    
+## Troubleshooting command-line STK scripts
+
 ### Rendering using ssc
 
 We use https://github.com/stackgl/headless-gl/ for offscreen/headless rendering.  There are some known issues/difficulties with this.
 
-#### Remote rendering
+#### Remote headless rendering
 If you are trying to use a remote machine for rendering, you will need to make sure you can get a WebGL context.
+There are several options for achieving this.
 
+##### Using xvfb-run
+It is possible to run the code on machines without a full X server session using the `xvfb-run` tool. See https://github.com/stackgl/headless-gl#how-can-headless-gl-be-used-on-a-headless-linux-machine for details. You can prefix command calls to the simulator with `xvfb-run` in this way: e.g., `NODE_BASE_URL=http://localhost:8010 xvfb-run -s "-ac -screen 0 1280x1024x24" render-file.js --input <filename>`. If you still have issues, check that the `LIBGL_ALWAYS_INDIRECT` environment variable is not defined. If it is defined, you can use `unset LIBGL_ALWAYS_INDIRECT` to undefine it.  In case you encounter problems, please run `xvfb-run -s "-ac -screen 0 1280x1024x24" xvinfo` and/or `xvfb-run -s "-ac -screen 0 1280x1024x24" glxinfo` and follow up by reporting these outputs and your overall machine configuration.
+
+##### VirtualGL and VNC
+If you have x11 and a desktop manager setup (or are willing to do so), you can setup VirtualGL and VNC to for remote rendering.
+See basic steps: https://gist.github.com/cyberang3l/422a77a47bdc15a0824d5cca47e64ba2
+See detailed instructions: https://virtualgl.org/vgldoc/2_1_1/
+
+#### Issue with creating WebGL context
 If you get the following error:
 ```
 THREE.WebGLRenderer 73
@@ -29,7 +43,7 @@ THREE.WebGLRenderer: Error creating WebGL context.
 ...
 TypeError: Cannot read property 'getExtension' of null
 ```
-you were not able to get a WebGL context.  To fix this, one option is to setup VirtualGL and use VNC.
+you were not able to get a WebGL context.  To fix this, please setup your machine to support remote headless rendering using `xvfb-run` or VirtualGL + VNC.
 
 #### Issue with `npm install` in `ssc` directory (when compiling `libANGLE`)
 When trying to do `npm install` in the `ssc` directory, you encounter the following message:
