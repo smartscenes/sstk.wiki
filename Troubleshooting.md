@@ -21,6 +21,38 @@ To debug what is going wrong in Chrome, you should use the developer tools:
 
 # SSC scripts
 
+#### Issue with `npm install` in `ssc` directory (when compiling `libANGLE`)
+When trying to do `npm install` in the `ssc` directory, you encounter the following message:
+```
+../angle/src/libANGLE/renderer/gl/glx/FunctionsGLX.cpp:15:20: fatal error: GL/glx.h: No such file or directory
+ #include <GL/glx.h>
+```
+
+This means that you are missing the opengl headers.  
+To install them on Ubuntu:
+```
+sudo apt-get install build-essential libxi-dev libglu1-mesa-dev libglew-dev
+```
+
+#### Issue with missing `../build/Release/sharp.node` when running ssc script
+The ssc uses the [sharp](http://sharp.dimens.io/en/stable/) image processing library.  It needs to compile itself and create a `node_modules/sharp/build/Release/sharp.node`.  Sometimes, for some reason, it fails to do.
+
+Before you build `sharp.node` you should make sure you have `node-gyp` installed
+```
+npm install -g node-gyp
+```
+
+To build `sharp.node` (from the scene-toolkit directory)
+```
+cd ssc/node_models/sharp
+node-gyp rebuild
+```
+
+If you have trouble building `sharp` due to missing `libvips` (a fast image processing library), you can install `libvips` as follows on Ubuntu (see [sharp installation](http://sharp.dimens.io/en/stable/install/) for more details):
+```
+sudo apt-get install libvips
+```
+
 #### Got out of memory ####
 
 If your node program crashes with message `JavaScript heap out of memory`, you can give your node js process more memory by running it with the `--max-oldspace-size` option:
