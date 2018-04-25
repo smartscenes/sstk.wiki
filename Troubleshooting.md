@@ -28,6 +28,17 @@ When trying to do `npm install` in the `ssc` directory, you encounter the follow
  #include <GL/glx.h>
 ```
 
+or 
+
+```
+lerna ERR! npm ERR! code ELIFECYCLE
+lerna ERR! npm ERR! errno 1
+lerna ERR! npm ERR! gl@4.0.4 install: `prebuild-install || node-gyp rebuild`
+lerna ERR! npm ERR! Exit status 1
+lerna ERR! npm ERR! 
+lerna ERR! npm ERR! Failed at the gl@4.0.4 install script.
+```
+
 This means that you are missing the opengl headers.  
 To install them on Ubuntu:
 ```
