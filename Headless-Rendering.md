@@ -7,10 +7,15 @@ If you are trying to use a remote machine for rendering, you will need to make s
 There are several options for achieving this.
 
 ##### Using xvfb-run
-It is possible to run the code on machines without a full X server session using the `xvfb-run` tool. See https://github.com/stackgl/headless-gl#how-can-headless-gl-be-used-on-a-headless-linux-machine for details. You can prefix command calls to the simulator with `xvfb-run` in this way: e.g., `NODE_BASE_URL=http://localhost:8010 xvfb-run -s "-ac -screen 0 1280x1024x24" render-file.js --input <filename>`. If you still have issues, check that the `LIBGL_ALWAYS_INDIRECT` environment variable is not defined. If it is defined, you can use `unset LIBGL_ALWAYS_INDIRECT` to undefine it.  In case you encounter problems, please run `xvfb-run -s "-ac -screen 0 1280x1024x24" xvinfo` and/or `xvfb-run -s "-ac -screen 0 1280x1024x24" glxinfo` and follow up by reporting these outputs and your overall machine configuration.
+It is possible to run the code on machines without a full X server session using the `xvfb-run` tool (see https://github.com/stackgl/headless-gl#how-can-headless-gl-be-used-on-a-headless-linux-machine for some details).
 
-##### VirtualGL and VNC
-If you have x11 and a desktop manager setup (or are willing to do so), you can setup VirtualGL and VNC to for remote rendering.
+1. Install Xvfb (which should include the xvfb-run script) on your system. On Ubuntu distributions this is typically done with `sudo apt-get install xvfb`.
+1. Check that you can obtain a glx-enabled display context using `xvfb-run -s "-ac -screen 0 1280x1024x24" glxinfo`. You can also run `xvfb-run -s "-ac -screen 0 1280x1024x24" xvinfo` to print available X extension information.
+1. On some systems, issues with the above are due to the `LIBGL_ALWAYS_INDIRECT` environment variable being not defined. If it is defined, you can use `unset LIBGL_ALWAYS_INDIRECT` to undefine it and then try again.
+1. Prefix command calls that require offscreen rendering with `xvfb-run` in this way: e.g., `xvfb-run -s "-ac -screen 0 1280x1024x24" render-file.js --input <filename>`.
+
+##### Using VirtualGL and VNC
+If you have X11 and a desktop manager setup (or are willing to install them on your system), you can setup VirtualGL and VNC for rendering on a remote desktop session.
 See basic steps: https://gist.github.com/cyberang3l/422a77a47bdc15a0824d5cca47e64ba2
 See detailed instructions: https://virtualgl.org/vgldoc/2_1_1/
 
