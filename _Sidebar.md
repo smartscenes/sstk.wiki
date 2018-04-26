@@ -1,6 +1,7 @@
 - [Home](Home)
 - Main
   - [Building the STK](Building-the-STK)
+  - [Headless Rendering](Headless-Rendering)
   - [Troubleshooting](Troubleshooting)
 - [Annotators](Annotators)
   - [Scan Annotation Pipeline](Scan-Annotation-Pipeline)
