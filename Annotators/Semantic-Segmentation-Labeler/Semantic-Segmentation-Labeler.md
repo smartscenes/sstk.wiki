@@ -65,6 +65,8 @@ http://localhost:8010/scans/segment-annotations/aggregated?annId=6415
 
 ## Exporting annotations
 
+Before you can use the ssc to export annotations, make sure that you added your asset metadata file to `ssc/data/assets.json`.
+
 Use `ssc/export-annotated-plys.js` to export annotations as `ply` files with vertex colors and annotations.
 Replace `NODE_BASE_URL=http://localhost:8010` with link to appropriate server.
 
