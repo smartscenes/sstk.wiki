@@ -1,3 +1,10 @@
+
+  * [Web-based STK applications](#web-based-stk-applications)
+  * [Building SSTK](#building-sstk)
+  * [Running command-line STK scripts](#running-command-line-stk-scripts)
+  * [[Headless Rendering]]
+
+
 ## Web-based STK applications
 
 ### Chrome
@@ -17,9 +24,7 @@ To debug what is going wrong in Chrome, you should use the developer tools:
     (see https://developers.google.com/web/tools/chrome-devtools/console)
 3. Please right click on the panel and click "Save as..." to save a log (see bottom of above link) that you can send to the STK team.
    
-## Troubleshooting command-line STK scripts
-
-# SSC scripts
+## Building sstk
 
 #### Issue with `npm install` in `ssc` directory (when compiling `libANGLE`)
 When trying to do `npm install` in the `ssc` directory, you encounter the following message:
@@ -64,6 +69,11 @@ If you have trouble building `sharp` due to missing `libvips` (a fast image proc
 sudo apt-get install libvips
 ```
 
+## Running command-line STK scripts
+
+#### Headless rendering ####
+Please see [[Headless rendering]]
+
 #### Got out of memory ####
 
 If your node program crashes with message `JavaScript heap out of memory`, you can give your node js process more memory by running it with the `--max-oldspace-size` option:
@@ -72,5 +82,5 @@ node --max-old-space-size=2048
 ```
 By default v8 has a memory limit of 512mb on 32-bit systems, and 1gb on 64-bit systems.
 
-#### Problem with using Node v9.x.x ####
+#### Problem with using Node v10.x.x ####
 We have not yet tried running with the most recent version of Node.  Please let us know what issues you experience!
