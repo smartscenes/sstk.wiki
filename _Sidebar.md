@@ -1,7 +1,6 @@
 - [Home](Home)
 - Main
   - [Building the STK](Building-the-STK)
-  - [Headless Rendering](Headless-Rendering)
   - [Troubleshooting](Troubleshooting)
 - [Annotators](Annotators)
   - [Scan Annotation Pipeline](Scan-Annotation-Pipeline)
@@ -20,11 +19,14 @@
   - [Asset metadata format](Asset-metadata-format)
   - [Indexing assets](Indexing-assets)
   - [Preparing assets for annotation](Preparing-assets-for-annotation)
-- Batch processing
-  - [Batch rendering and server side rendering](Batch-rendering-and-server-side-rendering)
+- [Batch processing](Batch-processing)
 - Development
   - [Conventions](Conventions)
   - [Debugging Memory Usage](Debugging-Memory-Usage)
   - [Profiling CPU usage](Profiling-CPU-usage)
   - [Using Webpack with Modules Dependencies](Using-Webpack-with-Modules-Dependencies)
+- Rendering
+  - [Batch rendering](Batch-rendering)
+  - [Headless Rendering](Headless-Rendering)
+  - [Server side rendering](Server-side-rendering)
 - [Voxels](Voxels)

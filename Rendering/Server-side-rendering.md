@@ -1,80 +1,10 @@
-The SSC (server side compute) component provides support for batch rendering and server-side rendering.
-
-# Batch rendering
-
-## Scripts
-`render.js --id <id>` - Renders an asset using an asset id.
-
-`render-file.js --input <filename>` - Renders an asset from file.
-
-`scn2img.js --limit <n> --cameras <camfile> --id <sceneId>` - Renders a scene using viewpoints specified in a (gaps) camera file.
-
-## Options
-
-### Shared options for all scripts
-```
-    # Rendering options
-    --use_ambient_occlusion [flag]  Use ambient occlusion or not
-    --lights [flag]                 Whether to use lights
-
-    # Image options
-    --width <width>                 Image width [default: 1000]
-    --height <height>               Image height [default: 1000]
-    --compress_png                  Compress PNG output using pngquant
-
-    # Coloring and semantic segmentation options 
-    --color_by <color_by>           Recoloring scheme 
-    --color <color>                 Color when coloring by color
-    --encode_index [flag]           Encode color index directly
-    --write_index [flag]            Output index to file
-    --index <filename>              Input index to use for consistent encoding
-    --object_index <filename>       Input index to use for object ids
-```
-
-### Shared options for `render.js` and `render-file.js`
-```
-    --render_all_views              Render all canonical views
-    --render_turntable              Render a sequence of turntable images and a video
-    --turntable_step <degrees>      Degrees to step for each turntable step
-```
-
-### Generating turntable views
-Use `--render_turntable` to generate turntable views of the asset.
-
-### Semantic segmentation and coloring
-
-Use `--color_by` to color the model/scene in exciting new ways.  By default, the colors used will be colors selected for human interpretation of the scene.  To generate semantic segmentation images for training, use the `--encode_index` option along with the `--write_index <filename>` to export the mapping from an encoded RGB png to the labels.  Existing mappings can be imported using the `--index` option. 
-
-The index of the object instance is encoded as a integer in the RGB (with R as highest bits and B as the lowest) channels in the image (the image itself is RGBA).   The index starts from 0 (for unknown) and goes up (the R will never be reached).  When encoding object parts, the part index is encoded in the R channel.  
-If the pixel is outside of the scene, it has a alpha value of 0, otherwise the alpha is 255.
-
-```
-objectId - Color object by unique instance id
-objectMaterialId - Color object parts by unique instance id and material 
-objectPartId  - Color object parts by unique instance id and part id
-objectPartLabel - Color object parts by part label
-modelId - Color object by model id
-material - Color object by material
-category - Color object by material
-roomType - Color objects by room type
-depth
-normal
-wireframe
-color - Color everything a single color
-```
-
-## Examples
-```
-   # Rendering using the asset id and color by category
-   ./render.js --id <id> color_by category
-
-   # Rendering from a file
-   ./render.js --input <filename>
-```
-
 # Server-side rendering
 
 ## Accessing rendering server
+
+There is a live instance of the render server on `http://visiongpu2.cs.princeton.edu:8000`.
+
+NOTE: the above server is often not running, and out-of-date. If it is not working, try setting up you own local instance (see below).
 
 The `/ssc/render` endpoint supports the following parameters:
 ```
@@ -107,7 +37,7 @@ The camera view can be specified using the `targetIds`, `viewIndex`, or `camera`
 #### targetIds
 The targetIds is a comma-delimited string of the list of object ids to focus on (the server will try to find a good view point automatically).
 
-http://localhost:8010/ssc/render?fullId=p5dScene.0a4c950d90288e20d194903f11f38818&targetIds=0_18,0_19&width=160&height=120
+http://visiongpu2.cs.princeton.edu:8000/ssc/render?fullId=p5dScene.0a4c950d90288e20d194903f11f38818&targetIds=0_18,0_19&width=160&height=120
 
 #### viewIndex
 
@@ -126,7 +56,7 @@ back = 6
 
 JSON object specifying the camera and view
 
-```
+```  
   type - Camera type ('perspective' or 'orthographic')
   fov - Camera field of view in degrees (default is 50)
   near - Camera near in virtual units (centimeters, default is 10)
@@ -137,9 +67,10 @@ JSON object specifying the camera and view
 
 ##### camera.view
 
-JSON object specifying the view.  NOTE: the scene-toolkit using a world coordinate frame that maybe different from the asset coordinate frame.  The following are specified in the world coordinate frame.  
+JSON object specifying the view.  NOTE: the scene-toolkit using a world coordinate frame that maybe different from the asset coordinate frame.  The following are specified in the world coordinate frame by default.  
 
 ```
+  coordinate_frame - Use 'scene' to specify coordinates in the scene coordinate frame
   target - array specifying target position to look at 
   position - array specifying camera position
   up - array specifying camera up direction
@@ -160,6 +91,11 @@ To run the rendering server, you will need to build the client STK, start the ma
   cd ../server
   ./run.sh
   NODE_BASE_URL=http://localhost:8010 ./ssc-server.js
+```
+
+You can also skip running the main STK server (`./run.sh`) and try your luck with using our demo instance on dovahkiin to pull down the assets.
+```
+  NODE_BASE_URL=http://dovahkiin.stanford.edu/fuzzybox ./ssc-server.js
 ```
 
 See [Troubleshooting](https://github.com/stanford-gfx/scene-toolkit/wiki/Troubleshooting#rendering-using-ssc) for help if the following example links don't work.
