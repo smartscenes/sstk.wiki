@@ -10,7 +10,7 @@ If you use this annotation tool, please cite:
 }
 ```
 
-Example: http://localhost:8010/scans/scan-model-aligner?modelId=nyuv2.bedroom_0020
+Example: http://localhost:8010/scans/scan-model-aligner?modelId=nyuv2.bedroom_0114
 
 1. Click on an object to retrieve and align a model to the object
 2. A list of possible matches (based on category) will pop up.  Select a model to use it.
@@ -74,7 +74,7 @@ Example annotation:
     "appId": "ScanModelAligner.v1",
     "sessionId": "local-session",
     "workerId": "test",
-    "itemId": "nyuv2.bedroom_0020",
+    "itemId": "nyuv2.bedroom_0114",
     "condition": "test",
     "data": {
       "scene": {
@@ -85,7 +85,7 @@ Example annotation:
           "unit": 1,  // Unit in meters that the scene is represented in
           "object": [
             {
-              "modelId": "nyuv2.bedroom_0020",  // First object should be the scan
+              "modelId": "nyuv2.bedroom_0114",  // First object should be the scan
               "index": 0,
               "parentIndex": -1,
               "transform": {  // 4x4 transformation matrix taking model to scene space in column order
