@@ -45,11 +45,13 @@ Regardless of what you are trying to annotate, the most important step is to mak
 
    Example view is at: `server/proj/scannet/views/nyuv2-annotations.jade`
 
-   It can be accessed at: localhost:8010/nyuv2-annotations
+   It can be accessed at: http://localhost:8010/scans/nyuv2
+
+   Note that the above URL path is routed through the parameters in the `server/proj/index.js` file. 
 
    The route is hooked up in `server/proj/scannet/index.js`
    ```
-      app.get('/nyuv2-annotations', function (req, res) { res.render('nyuv2-annotations', { baseUrl: config.baseUrl }); });
+      app.get('/nyuv2', function (req, res) { res.render('nyuv2-annotations', { baseUrl: config.baseUrl }); });
    ```
    You can add a link to your view in the main page at `server/static/html/index.html`
 
