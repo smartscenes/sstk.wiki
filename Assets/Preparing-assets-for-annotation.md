@@ -45,7 +45,9 @@ Regardless of what you are trying to annotate, the most important step is to mak
 
    Example view is at: `server/proj/scannet/views/nyuv2-annotations.jade`
 
-   It can be accessed at: http://localhost:8010/scans/nyuv2
+   Run the `getexamples.sh` script in the repository root to download one example scene from [NYUv2](https://cs.nyu.edu/~silberman/datasets/nyu_depth_v2.html) and connect to this view.
+
+   The view can be accessed at: http://localhost:8010/scans/nyuv2
 
    Note that the above URL path is routed through the parameters in the `server/proj/index.js` file. 
 
