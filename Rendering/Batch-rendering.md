@@ -1,6 +1,6 @@
 # Batch rendering
 
-Please see [`ssc`](../../blob/master/ssc) for overview of the SSC scripts.  
+Please see [`ssc`](../blob/master/ssc) for overview of the SSC scripts.  
 
 ## Scripts
 `render.js --id <id>` - Renders an asset using an asset id.
