@@ -15,7 +15,7 @@ Regardless of what you are trying to annotate, the most important step is to mak
    ```      
 2. Prepare metadata file describing your asset and a index listing your asset. The simplest index is a csv file that lists your asset id, and any per asset information you would like to store. If you plan to have a lot of assets (> 10,000), you should use a database or solr to index your assets.
 
-   See `server/static/data/scannet/nyuv2.json` and `server/static/data/scannet/nyuv2.csv` for example json metadata and csv listing the assets.  Copy and modify as needed for your asset.
+   See `server/static/data/nyuv2/nyuv2.json` and `server/static/data/nyuv2/nyuv2.csv` for example json metadata and csv listing the assets.  Copy and modify as needed for your asset.
 
    Add your assets to `server/static/data/assets-scans.json` (used for web access of your assets)  and `ssc/data/assets.json` (used for batch rendering - see step 4 below).
 
