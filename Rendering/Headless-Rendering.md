@@ -37,7 +37,7 @@ name of display: :99
 Error: couldn't find RGB GLX visual or fbconfig
 Error: couldn't find RGB GLX visual or fbconfig
 ```
-Then most likely the issue is due to the OpenGL drivers installed along with the nvidia drivers. The solution is to use the `--no-opengl-libs` parameter when installing both the nvidiaa driver and CUDA.
+Then most likely the issue is due to the OpenGL drivers installed along with the nvidia drivers. The solution is to use the `--no-opengl-libs` parameter when installing both the nvidiaa driver and CUDA.  See a guide describing this (with more details specific to AWS deployment) at https://davidsanwald.github.io/2016/11/13/building-tensorflow-with-gpu-support.html
 
 #### Issue with using nVidia GPUs on Ubuntu
 
