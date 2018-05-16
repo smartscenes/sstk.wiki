@@ -29,6 +29,16 @@ TypeError: Cannot read property 'getExtension' of null
 ```
 you were not able to get a WebGL context.  To fix this, please setup your machine to support remote headless rendering using `xvfb-run` or VirtualGL + VNC.
 
+#### Issue with headless rendering on machines with nvidia drivers
+
+If you have issues doing headless rendering using the `xvfb-run` tool, and running `xvfb-run -s "-ac -screen 0 1280x1024x24" glxinfo` gives messages like these:
+```
+name of display: :99
+Error: couldn't find RGB GLX visual or fbconfig
+Error: couldn't find RGB GLX visual or fbconfig
+```
+Then most likely the issue is due to the OpenGL drivers installed along with the nvidia drivers. The solution is to use the `--no-opengl-libs` parameter when installing both the nvidiaa driver and CUDA.
+
 #### Issue with using nVidia GPUs on Ubuntu
 
 There is a known issue with support of headless-gl on nVidia GPU on Ubuntu: https://github.com/stackgl/headless-gl/issues/65 
