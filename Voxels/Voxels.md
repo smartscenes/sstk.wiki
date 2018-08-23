@@ -1,7 +1,7 @@
 The SceneToolkit supports working with voxels in several ways.
 
 ## Generating colored voxelization of models
-Voxels can be generated using the server-side compute (ssc) scripts. See [[Assets]] for how to add your asset to the scene toolkit.  See [[Batch-rendering-and-server-side-rendering]] for how to use the ssc scripts.
+Voxels can be generated using the server-side compute (ssc) scripts. See [[Assets]] for how to add your asset to the scene toolkit.  See [[Headless-Rendering]] for how to setup headless rendering..
 
 Use `ssc/color-voxels` to surface colored voxels for a model.
 
