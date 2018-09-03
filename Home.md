@@ -1,4 +1,4 @@
-The latest release is 0.5.0.  This is a preliminary release without the ScanNet annotation tools.
+See [CHANGELOG.md](https://github.com/smartscenes/sstk/blob/master/CHANGELOG.md) for version details.
 
 [![Build Status](https://travis-ci.org/smartscenes/sstk.svg?branch=master)](https://travis-ci.org/smartscenes/sstk)
 
