@@ -69,6 +69,19 @@ If you have trouble building `sharp` due to missing `libvips` (a fast image proc
 sudo apt-get install libvips
 ```
 
+### Get `EBUSY: resource busy or locked` when building `ssc`
+
+If you get the following error, use `npm --version` to check the version of your `npm`
+```
+npm ERR! path /.../sstk/node_modules/minimist/.nfs00e80000016a81430000001b
+npm ERR! code EBUSY
+npm ERR! errno -16
+npm ERR! syscall unlink
+npm ERR! EBUSY: resource busy or locked, unlink '/.../sstk/node_modules/minimist/.nfs00e80000016a81430000001b\'
+```
+
+If you are using version `6.1.0`, try upgrading to the latest `npm` using `npm install -g npm@latest`.
+
 ## Running command-line STK scripts
 
 #### Headless rendering ####
