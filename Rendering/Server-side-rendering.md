@@ -67,7 +67,7 @@ JSON object specifying the camera and view
 
 ##### camera.view
 
-JSON object specifying the view.  NOTE: the scene-toolkit using a world coordinate frame that maybe different from the asset coordinate frame.  The following are specified in the world coordinate frame by default.  
+JSON object specifying the view.  NOTE: the scene-toolkit uses a world coordinate frame that may be different from the asset coordinate frame.  The following are specified in the world coordinate frame by default.  
 
 ```
   coordinate_frame - Use 'scene' to specify coordinates in the scene coordinate frame
@@ -77,7 +77,16 @@ JSON object specifying the view.  NOTE: the scene-toolkit using a world coordina
   lookatUp - array specifying up direction used for computing camera matrix (defaults to camera up)
 ```
 
-TODO: should also support looking at specific bounding box (with specific phi/theta/distance).
+You can specify a camera that looks at the center of the bounding box of an asset using the following object fields:
+```
+  "cameraPositionStrategy": "positionByBBoxOffset",
+  "offsetByDim": [0, 1, -1],
+  "padByMaxDim": [0, 1, -0.25]
+```
+The camera looks at the centroid of the bounding box of the asset, and the camera's position is at:
+The camera position is determined as follows by these two parameters:
+`cameraPosition = bboxCentroid + (offsetByDim * bboxDimensions/2) + (padByMaxDim * bboxMaximumDimension)`
+This format is used in the configuration files for the `ssc/render.js` and `ssc/render-file.js` scripts. For an example, see `ssc/config/render_suncg_tilted_topdown.json`
 
 ## Running the server
 
