@@ -6,6 +6,11 @@ We use https://github.com/stackgl/headless-gl/ for offscreen/headless rendering.
 If you are trying to use a remote machine for rendering, you will need to make sure you can get a WebGL context.
 There are several options for achieving this.
 
+##### Using forked headless-gl with EGL support
+We provide an adapted version of the headless-gl library which uses EGL to create an OpenGL context (allowing for easier offscreen rendering on machines with Nvidia GPUs). Many thanks to Erik Wijmans for adapting the headless-gl code. Download the `headless-gl-nvidia.zip` archive from the latest `sstk` release, and follow the instructions in the contained source code to compile a new `build/Release/webgl.node` binary file (you may also attempt to use the precompiled one, in case it works with your OS and driver combination).  Either way, copy the `build/Release/webgl.node` file into `node_modules/gl/build/Release/webgl.node`, overriding the file that is there.
+
+
+
 ##### Using xvfb-run
 It is possible to run the code on machines without a full X server session using the `xvfb-run` tool (see https://github.com/stackgl/headless-gl#how-can-headless-gl-be-used-on-a-headless-linux-machine for some details).
 
