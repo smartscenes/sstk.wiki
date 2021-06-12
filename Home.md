@@ -1,8 +1,6 @@
 See [CHANGELOG.md](https://github.com/smartscenes/sstk/blob/master/CHANGELOG.md) for version details.
 
-[![Build Status](https://travis-ci.org/smartscenes/sstk.svg?branch=master)](https://travis-ci.org/smartscenes/sstk)
-
-[![wercker status](https://app.wercker.com/status/7c15f39af1488808df56d5625827c9ae/m/master "wercker status")](https://app.wercker.com/project/byKey/7c15f39af1488808df56d5625827c9ae)
+[![CircleCI](https://circleci.com/gh/smartscenes/sstk.svg?style=svg&circle-token=44d05b61321f6adfb419a1f0dec89831b069a542)](https://app.circleci.com/pipelines/github/smartscenes/sstk)
 
 Welcome to the `scene-toolkit` wiki!
 
