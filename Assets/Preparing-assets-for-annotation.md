@@ -17,7 +17,7 @@ Regardless of what you are trying to annotate, the most important step is to mak
 
    See `server/static/data/nyuv2/nyuv2.json` and `server/static/data/nyuv2/nyuv2.csv` for example json metadata and csv listing the assets.  Copy and modify as needed for your asset.
 
-   Add your assets to `server/static/data/assets-scans.json` (used for web access of your assets)  and `ssc/data/assets.json` (used for batch rendering - see step 4 below).
+   Add your assets to `server/static/data/assets-extra.json` (used for web access of your assets)  and `ssc/data/assets.json` (used for batch rendering - see step 4 below).
 
 3. Render screenshots of your assets using `ssc/render.js` or any other external tool.
    We provide two scripts for rendering (see [ssc](https://github.com/msavva/stk/blob/master/ssc/README.md) for more details)
