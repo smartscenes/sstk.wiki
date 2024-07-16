@@ -162,9 +162,9 @@ A "Ceiling" is a horizontal, planar architecture element that goes on top
 ```
 
 A "Floor", "Ground", "Landing" are all horizontal, planar architecture elements on which other objects can be placed.
-"Floor" is used for surfaces typically found inside the house
-"Landing" is used for surfaces connecting one flight of stairs to another
-"Ground" is used for exterior surfaces
+- "Floor" is used for surfaces typically found inside the house
+- "Landing" is used for surfaces connecting one flight of stairs to another
+- "Ground" is used for exterior surfaces
 ```javascript
 /**
  * Information about a floor (used for Floor, Ground, Landing)
