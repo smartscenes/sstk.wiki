@@ -105,10 +105,136 @@ JSON Example (include walls, ceiling, floor, ground):
 } 
 ```
 
+### Architecture elements
+
+The STK support the following architecture elements: "Wall", "Ceiling", "Floor", "Ground", "Landing", "Column", and "Stairs"
+```javascript
+/**
+ * Information about an architectural element.
+ * @typedef ArchElement
+ * @type {geo.WallDef|geo.CeilingDef|geo.FloorDef|geo.ColumnDef|geo.StairsDef}
+ * @property {string} type - Type of architectural element (`Wall|Ceiling|Floor|Ground|Landing|Column|Stairs`)
+ * @property {string} id - Id of the element
+ * @property {string} roomId - Room the architectural element is associated with
+ * @property {THREE.Vector3} offset - Amount of offset for the points
+ * @memberOf geo
+ */
+```
+
+A "Wall" is a vertical, planar architecture element with possible openings.
+
+```javascript
+/**
+ * Information about a wall.
+ * @typedef WallDef
+ * @type {object}
+ * @property {THREE.Vector3[]} points - List of points associated with the wall
+ * @property {Object} parent - Parent of the wall
+ * @property {OpeningSpec[]} holes - Array with information about the holes in the wall (include box)
+ * @property {number[][]} ceiling - Array of points defining the ceiling profile
+ * @property {number} height - Height of the wall
+ * @property {number} depth - Thickness of the wall
+ * @property {Object} json - Original json object from which the wall is parsed
+ * @memberOf geo
+ */
+
+/**
+ * Information about an opening.
+ * @typedef OpeningSpec
+ * @type {object}
+ * @property {string} type - Opening type (Opening|Door|Doorway|Window|Glass)
+ * @property {{min: number[], max: number[]}} box - Opening is a box with coordinates specified relative to wall lower left
+ * @property {number[][]} poly - Opening is polygon with coordinates specified relative to wall lower left
+ * @memberOf geo
+ */
+```
+
+A "Ceiling" is a horizontal, planar architecture element that goes on top 
+```javascript
+/**
+ * Information about a ceiling.
+ * @typedef CeilingDef
+ * @type {object}
+ * @property {THREE.Vector3[]} points - List of points associated with the ceiling
+ * @property {number} depth - Thickness of the ceiling
+ * @memberOf geo
+ */
+```
+
+A "Floor", "Ground", "Landing" are all horizontal, planar architecture elements on which other objects can be placed.
+"Floor" is used for surfaces typically found inside the house
+"Landing" is used for surfaces connecting one flight of stairs to another
+"Ground" is used for exterior surfaces
+```javascript
+/**
+ * Information about a floor (used for Floor, Ground, Landing)
+ * @typedef FloorDef
+ * @type {object}
+ * @property {THREE.Vector3[]} points - List of points associated with the floor
+ * @property {number} depth - Thickness of the floor
+ * @memberOf geo
+ */
+```
+
+A "Column" is a vertical support found in houses
+```javascript
+/**
+ * Information about a column / pillar that consists of a base shape that is extended vertically upwards
+ * @typedef ColumnDef
+ * @type {object}
+ * @property {string} baseShape - Shape (circle|square|poly)
+ * @property {THREE.Vector[]} basePoint - Center of circle or square
+ * @property {THREE.Vector[]} basePoints - Points for poly outline
+ * @property {number} height - Height of column
+ * @property {number} width - Radius of column for circle and square
+ * @memberOf geo
+ */
+```
+
+"Stairs" is a set of steps that make up a stairway
+```javascript
+/**
+ * Information about a set of stairs.
+ * @typedef StairsDef
+ * @type {object}
+ * @property {geo.StepSpec[]} steps - Specification of steps making up the stair
+ * @property {geo.RailingSpec[]} railing - Specification of railings associated with the stair
+ * @memberOf geo
+ */
+
+
+/**
+ * Information about a step.  The step width is automatically computed from the number of steps and base and end points
+ *  (currently assuming no gap)
+ * @typedef StepSpec
+ * @type {object}
+ * @property {int} nSteps - Number of steps
+ * @property {THREE.Vector3[]} basePoints - Array of two points at the bottom of the stairs
+ * @property {THREE.Vector3[]} endPoints - Array of two points at the top of the stairs
+ * @property {number} stepHeight - Height of each step
+ * @property {number} treadDepth - How thick is the tread (the top surface of each step)
+ * @property {boolean} hasRiser - Whether there is riser (the vertical part between steps).  Most stairs have risers.
+ * @property {number} riserDepth - How thick is the riser
+ * @property {boolean} hasStringer - Whether there is a side surface to the steps
+ * @memberOf geo
+ */
+
+/**
+ * Information about a railing.
+ * @typedef RailingSpec
+ * @type {object}
+ * @property {THREE.Vector3[]} points - Base points for railing
+ * @property {number[]} base - Relative offset from start of wall
+ * @property {number} height - Railing height
+ * @property {number} depth - Railing depth
+ * @memberOf geo
+ */
+```
+
 ### Material specification
 
 For textured materials, we follow THREE.js's material definitions.
-Use `images`, `textures, and `materials` as the [example](https://github.com/mrdoob/three.js/wiki/JSON-Texture-format-4) to specify materials and their respective textures and images.
+Use `images`, `textures`, and `materials` as the [example](https://github.com/mrdoob/three.js/wiki/JSON-Texture-format-4) to specify materials and their respective textures and images.
 
 Then in the architecture element, use the `materialId` to specify the `uuid` of the material to reference.
 ```
