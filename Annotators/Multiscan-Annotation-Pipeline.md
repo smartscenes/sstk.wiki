@@ -184,41 +184,46 @@ Example of exported segmentation annotation:
      "delta": { ... }                                      # similar structure as for initial indicating delta 
      "total": { ... }                                      # similar structure as for initial indicating total 
    },
-  "timings": {
+  "timings": {                                             # timing information
     "times": {
       "initial":1681827396738,
-      "modelLoad":{"start":1681827397606,"end":1681827400043,"duration":2437},
+      "modelLoad": {
+         "start":1681827397606,
+         "end":1681827400043,
+         "duration":2437
+      },
       "annotatorReady":1681827400604,
       "annotationSubmit":1681827795164
     },
-    "durations": {
+    "durations": {                                        # estimated duration (in ms of how long things took)
        "modelLoad":2437,
        "annotatorReady":3866,
        "annotationSubmit":398426
      }
    },
-  "metadata": {
+  "metadata": {                                           # metadata indicating what mesh and segmentation was used
     "segmentType": "triseg-finest-hier-v1.1",
     "meshName": "textured-v1.1",
     "startFrom": "latest",
     "startAnnotations": "aggr"
    },
    "annotations": [
-     ...                                                         # array of annotations
+     ...                                                     # array of annotations
      { 
-        "partId": 1,                                             # partId
-        "objectId": 1,                                           # objectId
-        "label":"oil_bottle.1",                                  # label
+        "partId": 1,                                         # partId
+        "objectId": 1,                                       # objectId
+        "label":"oil_bottle.1",                              # label
         "obb": {
-           "centroid": [...],                                    # vector3 indicating obb centroid
-           "axesLengths": [...],                                 # vector3 indicating size of obb 
-           "normalizedAxes": [...],                              # 3x3 matrix (as column order vector) indicating basis of obb 
-           "min": [...],                                         # vector3 indicating minimum of obb 
-           "max": [...]                                          # vector3 indicating maximum of obb 
+           "centroid": [...],                                # vector3 indicating obb centroid
+           "axesLengths": [...],                             # vector3 indicating size of obb 
+           "normalizedAxes": [...],                          # 3x3 matrix (as column order vector) indicating basis of obb 
+           "min": [...],                                     # vector3 indicating minimum of obb 
+           "max": [...]                                      # vector3 indicating maximum of obb 
         },
-        "dominantNormal": [...],                                 # vector3 indicating direction of dominant normal of obb
-        "triIndices": [...]                                      # array of indices of triangles belonging to this label
+        "dominantNormal": [...],                             # vector3 indicating direction of dominant normal of obb
+        "triIndices": [...]                                  # array of indices of triangles belonging to this label
      }
+     ...
    ]
   }
 }
