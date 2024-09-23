@@ -152,8 +152,15 @@ The following examples shows how to update the metadata file so that annotated p
 
 #### Exporting segmentation annotations
 
-The semantic annotations can be exported using 
+For MultiScan style triangle level annotations, the semantic annotations are stored in the main [annotations table](Annotation-Tables#main-annotation-table) with `type=segment-triindices`.
 
+Annotated records can be retrieved using `/annotations/list/latest/ids?type=segment-triindices`
+
+Use `/annotations/latest?itemId=[fullAssetId]&type=segment-triindices` to fetch annotation for the given asset.
+
+Use `/annotations/get/[annotationId]` to fetch annotation for a specific annotation id (useful for looking at earlier annotation records).
+
+Example of exported segmentation annotation:
 ```
 {
   "id":  ...,                                              # Unique id for this annotation 
