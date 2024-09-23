@@ -126,13 +126,6 @@ Example (specifying information about how this scan aligns to a reference scan)
   }
 ```
 
-#### Exporting segmentation annotations
-
-TODO: update
-For exporting the semantic segmentation annotations with `ssc/export-annotated-ply.js`, the `segment-annotations-manual` field for the `basic` example specifies the following: `segment-annotations-manual.files.segments` for the over-segmentation and the `segment-annotations-manual.files.segmentGroups` for the annotated semantic segmentation. 
-
-The semantic segmentation is specified in json format as described in [[Segment Annotation Formats]].    
-
 #### Specifying annotated objects parts for use with downstream annotators
 
 The semantically annotated parts need to be added to the metadata file so that they can be used by downstream annotators (e.g. the [[Scan OBB Aligner]] and [[Articulation Annotator]].  You can either make the annotation from the DB directly available or export the annotations to path file (so they don't change) and only then allow for downstream annotation.
@@ -156,6 +149,75 @@ The following examples shows how to update the metadata file so that annotated p
     ]
   }
 ```
+
+#### Exporting segmentation annotations
+
+The semantic annotations can be exported using 
+
+```
+{
+  "id":  ...,                                              # Unique id for this annotation 
+  "appId":"SegmentAnnotator.v6-20220822",                  # App name, version, and date   
+  "itemId": "multiscan.xxxx",                              # Full asset id
+  "task": "multiscan-annotate",                            # task name
+  "taskMode": "fixup",                                     # task mode 
+  "type": "segment-triindices",                            # annotation type
+  "workerId": "...",                                       # worker name
+  "data": {
+    "stats": {                                             # statistics about annotation progress
+      "initial": {
+        "annotatedFaces":0,
+        "unannotatedFaces":28276,
+        "totalFaces":28276,
+        "annotatedFaceArea":0,
+        "unannotatedFaceArea":41122.76432144284,
+        "totalFaceArea":41122.76432144284,
+        "percentComplete":0 
+     },
+     "delta": { ... }                                      # similar structure as for initial indicating delta 
+     "total": { ... }                                      # similar structure as for initial indicating total 
+   },
+  "timings": {
+    "times": {
+      "initial":1681827396738,
+      "modelLoad":{"start":1681827397606,"end":1681827400043,"duration":2437},
+      "annotatorReady":1681827400604,
+      "annotationSubmit":1681827795164
+    },
+    "durations": {
+       "modelLoad":2437,
+       "annotatorReady":3866,
+       "annotationSubmit":398426
+     }
+   },
+  "metadata": {
+    "segmentType": "triseg-finest-hier-v1.1",
+    "meshName": "textured-v1.1",
+    "startFrom": "latest",
+    "startAnnotations": "aggr"
+   },
+   "annotations": [
+     ...
+     { 
+        "partId":1,
+        "objectId":1,
+        "label":"oil_bottle.1",
+        "obb": {
+           "centroid": [...],
+           "axesLengths": [...],
+           "normalizedAxes": [...],
+           "min": [...],
+           "max": [...]
+        },
+        "dominantNormal": [...],
+        "triIndices": [...] 
+     }
+   ]
+  }
+}
+```
+
+Use [`ssc/export-annotated-ply.js`](../blob/master/ssc/export-annotated-ply.js) to export PLY colored using the semantic segmentation annotations. 
 
 ### Specifying semantic orientation
 Once you have semantically annotated **objects**, then you can specify the semantic orientation using the [[Scan OBB Aligner]]
