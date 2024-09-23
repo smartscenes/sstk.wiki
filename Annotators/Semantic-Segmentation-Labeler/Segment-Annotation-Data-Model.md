@@ -1,4 +1,8 @@
 # Annotation data model
+For a broader discussion of the SSTK annotation table, see [[Annotation Tables]].
+
+For the original [[Scan Annotation Pipeline]] developed for ScanNet, we used `segment_annotations` to store the segmentation information.
+For the updated [[Multiscan Annotation Pipeline]] that had more granular annotation directly on triangles, the segmentation information is stored directly in the `annotations` table.    
 
 ## Annotations Table
 Annotation for each annotated model is stored in the 'annotations' table
@@ -134,7 +138,7 @@ The `notes` field is free form text.  Will typically be comma separated set of f
 
 
 ## Segment Annotations Table
-Annotation for each segment is stored in the 'segment_annotations' table
+Annotation for each segment is stored in the `segment_annotations` table
 * `id` - Unique identifier for the labeled segment
 * `annId` - Annotation id (foreign key connecting back to the annotations table)
 * `appId` - String indicating what app/version was used to generate this label (duplicated from annotations table)

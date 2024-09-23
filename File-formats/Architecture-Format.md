@@ -231,13 +231,15 @@ A "Column" is a vertical support found in houses
  */
 ```
 
+
+
 ### Material specification
 
 For textured materials, we follow THREE.js's material definitions.
-Use `images`, `textures`, and `materials` as the [example](https://github.com/mrdoob/three.js/wiki/JSON-Texture-format-4) to specify materials and their respective textures and images.
+Use `images`, `textures, and `materials` as the [example](https://github.com/mrdoob/three.js/wiki/JSON-Texture-format-4) to specify materials and their respective textures and images.
 
 Then in the architecture element, use the `materialId` to specify the `uuid` of the material to reference.
-```
+```javascript
  ...
  "elements": [
     {

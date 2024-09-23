@@ -14,6 +14,13 @@ An overview of the architecture of the annotation pipeline for ScanNet is shown 
 
 [[/images/scan-annotation-tools-overview.png]]
 
+The annotation pipeline use a [MySQL](https://www.mysql.com/) database for storing annotations and an [Apache Solr](http://lucene.apache.org/solr/) index for indexing assets. 
+
+See [MySQL installation instructions](https://dev.mysql.com/doc/refman/5.7/en/installing.html) for installing your own instance of MySQL and run the provided DDL scripts in `scripts/db` to create the annotation tables. Once you have setup a MySQL server, you should edit `config.annDb` in `server/config/index.js` to point to your MySQL instance.
+
+For the scan model alignment annotation tool, we use solr to index and query ShapeNetCore and ShapeNetSem models.  Please register at [[https://www.shapenet.org]] to get access to ShapeNet models.  
+
+
 ### Preparing your assets for annotation
 Please see [[Preparing assets for annotation]] for how to prepare your assets for annotation.
 
@@ -27,16 +34,15 @@ If you have a ply format mesh of the scan, use the [ScanNet Segmentator](https:/
 
 Once you have those, you can update the `Basic` metadata json example to point to them (see `formats[0].path` and `surfaces.file`).  The asset should be ready for semantic segmentation annotation.
 
-You also need to update [server/proj/scannet/tasks/segment_annotation/default.config.yml](https://github.com/smartscenes/sstk/blob/dev/server/proj/scannet/tasks/segment_annotation/default.config.yml)
-to point to the assets you want to annotate by updating the following fields:
+You also need to update [server/proj/scannet/tasks/segment_annotation/default.config.yml](../blob/master/server/proj/scannet/tasks/segment_annotation/default.config.yml) to point to the assets you want to annotate by updating the following fields:
 ```
 scansToAnnotate: <filename of your file with list of scans that you people to annotate>
 idPrefix: <your asset source>
 ```
 
-To test access, substitute for the `modelId` URL parameter with your assetId (`<yourAssetName.assetId>`) in this URL: http://localhost:8010/scans/segment-annotator-single?modelId=nyuv2.office_0001c
+**Testing access**: To test access, substitute for the `modelId` URL parameter with your assetId (`<yourAssetName.assetId>`) in this URL: http://localhost:8010/scans/segment-annotator-single?modelId=nyuv2.office_0001c
 
-For exporting the semantic segmentation annotations with `ssc/export-annotated-ply.js`, the `segment-annotations-manual` field for the `basic` example specifies the following: `segment-annotations-manual.files.segments` for the over-segmentation and the `segment-annotations-manual.files.segmentGroups` for the annotated semantic segmentation. 
+**Exporting annotations**: For exporting the semantic segmentation annotations with `ssc/export-annotated-ply.js`, the `segment-annotations-manual` field for the `basic` example specifies the following: `segment-annotations-manual.files.segments` for the over-segmentation and the `segment-annotations-manual.files.segmentGroups` for the annotated semantic segmentation. 
 
 #### Scan model alignment
 For retrieving 3D CAD models and aligning them to your scan, you will first need to have a semantic segmentation.

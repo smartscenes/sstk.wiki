@@ -26,6 +26,14 @@ To debug what is going wrong in Chrome, you should use the developer tools:
    
 ## Building sstk
 
+#### Issue with building - missing `angle`
+If a node-gyp gl build issue is encountered due to missing `angle` submodule, this is due to a npm bug (https://github.com/npm/cli/issues/2774).  
+
+To resolve this, downgrade to an older `npm` through `npm install -g npm@'^6.4.11'` prior to running build.
+
+#### Issue with building - error finding system files (X11.h, libEGL.lib)
+If you have an issue with building and it is due to issues finding system files you know you have, make sure that you are not trying to build with a non-standard environment (e.g. `conda` or VSCode terminal), which may affect the header/library path used during `node-gyp` compilation.
+
 #### Issue with `npm install` in `ssc` directory (when compiling `libANGLE`)
 When trying to do `npm install` in the `ssc` directory, you encounter the following message:
 ```
@@ -69,19 +77,6 @@ If you have trouble building `sharp` due to missing `libvips` (a fast image proc
 sudo apt-get install libvips
 ```
 
-### Get `EBUSY: resource busy or locked` when building `ssc`
-
-If you get the following error, use `npm --version` to check the version of your `npm`
-```
-npm ERR! path /.../sstk/node_modules/minimist/.nfs00e80000016a81430000001b
-npm ERR! code EBUSY
-npm ERR! errno -16
-npm ERR! syscall unlink
-npm ERR! EBUSY: resource busy or locked, unlink '/.../sstk/node_modules/minimist/.nfs00e80000016a81430000001b\'
-```
-
-If you are using version `6.1.0`, try upgrading to the latest `npm` using `npm install -g npm@latest`.
-
 ## Running command-line STK scripts
 
 #### Headless rendering ####
@@ -95,5 +90,5 @@ node --max-old-space-size=2048
 ```
 By default v8 has a memory limit of 512mb on 32-bit systems, and 1gb on 64-bit systems.
 
-#### Problem with using Node v10.x.x ####
+#### Problem with using Node v20.x.x ####
 We have not yet tried running with the most recent version of Node.  Please let us know what issues you experience!
