@@ -204,20 +204,20 @@ Example of exported segmentation annotation:
     "startAnnotations": "aggr"
    },
    "annotations": [
-     ...
+     ...                                                         # array of annotations
      { 
-        "partId":1,
-        "objectId":1,
-        "label":"oil_bottle.1",
+        "partId": 1,                                             # partId
+        "objectId": 1,                                           # objectId
+        "label":"oil_bottle.1",                                  # label
         "obb": {
-           "centroid": [...],
-           "axesLengths": [...],
-           "normalizedAxes": [...],
-           "min": [...],
-           "max": [...]
+           "centroid": [...],                                    # vector3 indicating obb centroid
+           "axesLengths": [...],                                 # vector3 indicating size of obb 
+           "normalizedAxes": [...],                              # 3x3 matrix (as column order vector) indicating basis of obb 
+           "min": [...],                                         # vector3 indicating minimum of obb 
+           "max": [...]                                          # vector3 indicating maximum of obb 
         },
-        "dominantNormal": [...],
-        "triIndices": [...] 
+        "dominantNormal": [...],                                 # vector3 indicating direction of dominant normal of obb
+        "triIndices": [...]                                      # array of indices of triangles belonging to this label
      }
    ]
   }
