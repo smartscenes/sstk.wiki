@@ -18,13 +18,13 @@ If you use any of the annotation tools for MultiScan, please cite:
 }
 ```
 
-An overview of the architecture of the annotation pipeline for MultiScan is shown below.
+An overview of the architecture of the annotation pipeline for MultiScan is shown below.  The annotators provided by the SSTK is highlighted in orange.
 
 [[/images/multiscan-annotation-tools-overview.png]]
 
 The annotation pipeline use a [MySQL](https://www.mysql.com/) database for storing annotations. 
 
-See [MySQL installation instructions](https://dev.mysql.com/doc/refman/5.7/en/installing.html) for installing your own instance of MySQL and run the provided DDL scripts in [`scripts/db`](../blob/master/scripts/db) to create the annotation tables. Once you have setup a MySQL server, you should edit `config.annDb` in [`server/config/index.js`](../blob/master/server/config/index.js)
+See [MySQL installation instructions](https://dev.mysql.com/doc/refman/5.7/en/installing.html) for installing your own instance of MySQL and run the provided DDL scripts in [`scripts/db`](../tree/master/scripts/db) to create the annotation tables. Once you have setup a MySQL server, you should edit `config.annDb` in [`server/config/index.js`](../blob/master/server/config/index.js)
  to point to your MySQL instance.
 
 
@@ -59,6 +59,11 @@ Below are some details of how to process and prepare the textured mesh and diffe
 
 The main [Multiscan WebUI](https://3dlg-hcvc.github.io/multiscan/read-the-docs/web-ui/index.html) will include links to the different annotation stages.  In addition, you can add customized grouped annotation views for easy access to your scans.
 
+Examples of grouped annotations view are at:
+- [`grouped-annotator.pug`](../blob/master/server/proj/multiscan/views/grouped-annotator.pug) - for accessing the different annotation tools
+- [`grouped-viewer.pug`](../blob/master/server/proj/multiscan/views/grouped-viewer.pug) - for viewing annotations 
+
+Other views used for Multiscan annotators are found in [`server/proj/multiscan/views`](../tree/master/server/proj/multiscan/views) 
 
 ## Annotation stages and details
 
