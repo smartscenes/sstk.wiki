@@ -2,7 +2,9 @@ The Articulation Annotation Server provide endpoints for a [[simple manual artic
 
 ## Setting up the database
 
-See [[Database setup]] for how to setup MySQL.  Then run [server/proj/articulations/create_tables_simple.sql](https://github.com/3dlg-hcvc/scene-toolkit/blob/master/server/proj/articulations/create_tables_simple.sql) to create tables for annotating articulations
+See [[Database setup]] for how to setup MySQL.  Please note that the credentials for the articulations DB (which can be separate from the main annotations DB) is specified in [server/proj/articulations/index.js](../blob/master/server/proj/articulations/index.js) `dbConfig`.
+
+Then run [server/proj/articulations/create_tables_simple.sql](../blob/master/server/proj/articulations/create_tables_simple.sql) to create tables for annotating articulations
 ```
   # in mysql prompt
   source server/proj/articulations/create_tables_simple.sql
