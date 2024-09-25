@@ -27,20 +27,25 @@ Alternative, to install mariadb:
 2. Setup an account with username/password and database that you will use for the annotations (substitute appropriate name for `dbname`, `username` and `password`.  The default in [`server/config/index.js`](../blob/master/server/config/index.js) (see `config.annDb`) uses `stk` for all three.  Updating them to be something more unique is recommended.
 ```
   sudo mysql -u root -p
-  CREATE DATABASE dbname;
-  CREATE USER 'username'@'localhost' IDENTIFIED BY 'password';  
-  GRANT ALL PRIVILEGES ON dbname.* TO 'username'@'localhost';
+  mysql> CREATE DATABASE dbname;
+  mysql> CREATE USER 'username'@'localhost' IDENTIFIED BY 'password';  
+  mysql> GRANT ALL PRIVILEGES ON dbname.* TO 'username'@'localhost';
 ```
 
 
 ### Setup tables for annotation
-1. Run [`scripts/db/create_annotation_tables.sql`](../blob/master/scripts/db/create_annotation_tables.sql) to create tables for annotation
+1. Start `mysql` as the new user
 ```
-  # in mysql prompt
-  source scripts/db/create_annotation_tables.sql
+mysql -u username -p dbname
 ```
 
-2. Adjust configuration for your MySQL instance in [`server/config/index.js`](../blob/master/server/config/index.js) (see `config.annDb`)
+2. Run [`scripts/db/create_annotation_tables.sql`](../blob/master/scripts/db/create_annotation_tables.sql) to create tables for annotation
+```
+  # in mysql prompt
+  mysql> source scripts/db/create_annotation_tables.sql
+```
+
+3. Adjust configuration for your MySQL instance in [`server/config/index.js`](../blob/master/server/config/index.js) (see `config.annDb`)
 
 ### Backing and restoring mysql data
 ```
