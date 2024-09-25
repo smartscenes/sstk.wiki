@@ -4,10 +4,10 @@ The Articulation Annotation Server provide endpoints for a [[simple manual artic
 
 See [[Database setup]] for how to setup MySQL.  Please note that the credentials for the articulations DB (which can be separate from the main annotations DB) is specified in [server/proj/articulations/index.js](../blob/master/server/proj/articulations/index.js) `dbConfig`.
 
-Then run [server/proj/articulations/create_tables.sql](../blob/master/server/proj/articulations/create_tables.sql) to create tables for annotating articulations
+Then run [server/proj/articulations/create_tables.sql](../blob/master/server/proj/articulations/create_tables.sql) to create tables for annotating articulations 
 ```
-  # in mysql prompt
-  source server/proj/articulations/create_tables.sql
+  # run the script in the mysql prompt
+  mysql> source server/proj/articulations/create_tables.sql
 ```
 
 ## Endpoints
