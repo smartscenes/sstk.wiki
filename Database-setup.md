@@ -47,7 +47,7 @@ Alternative, to install mariadb:
 mysqldump -u [username] -p --databases [database] > [database]_20190506.sql
 ```
 
-Single table
+Specific tables
 ```
 mysqldump [database] [t1] [t2] [t3] > dump.sql
 ```
