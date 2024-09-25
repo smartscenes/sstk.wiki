@@ -29,7 +29,7 @@ See [MySQL installation instructions](https://dev.mysql.com/doc/refman/5.7/en/in
 
 
 ## Preparing your assets for annotation
-Please see [[Preparing assets for annotation]] for how to prepare your assets for annotation.
+Please see [[Preparing assets for annotation]] for how to prepare your assets for annotation.  The metadata file used for the multiscan annotators will have additional fields, please see https://github.com/smartscenes/sstk-metadata/blob/master/data/multiscan/multiscan.json for an example.
 
 For Multiscan annotation, we assume that you have a reconstructed, textured mesh (e.g. `.obj` with `mtl`).
 
