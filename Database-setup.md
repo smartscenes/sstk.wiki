@@ -24,7 +24,7 @@ Alternative, to install mariadb:
 
 
 
-2. Setup an account with username/password and database that you will use for the annotations (substitute appropriate name for `dbname`, `username` and `password`.
+2. Setup an account with username/password and database that you will use for the annotations (substitute appropriate name for `dbname`, `username` and `password`.  The default in [`server/config/index.js`](../blob/master/server/config/index.js) (see `config.annDb`) uses `stk` for all three.
 ```
   sudo mysql -u root -p
   CREATE DATABASE dbname;
