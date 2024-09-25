@@ -6,8 +6,8 @@ The page describes setting up the server for the [program based articulation int
 See [[Database setup]] for how to setup MySQL.  See [[Database setup]] for how to setup MySQL.  Please note that the credentials for the articulations DB (which is separate from the main annotations DB) is specified in [server/proj/articulations/index.js](../blob/master/server/proj/articulations/index.js) `dbConfig`.
 Then run [server/proj/articulations/create_tables.sql](https://github.com/3dlg-hcvc/scene-toolkit/blob/master/server/proj/articulations/create_tables.sql) to create tables for annotating articulations
 ```
-  # in mysql prompt
-  source server/proj/articulations/create_tables.sql
+  # run the script in the mysql prompt
+  mysql> source server/proj/articulations/create_tables.sql
 ```
 
 ### Program-based articulation annotations
