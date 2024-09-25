@@ -17,7 +17,7 @@ To install mysql:
    brew install mysql
 ```
 
-Alterative, to install mariadb:
+Alternative, to install mariadb:
 ```
    brew install mariadb
 ```
