@@ -4,6 +4,61 @@ To register an asset group, you need to prepare a metadata json file with inform
 
 Next, you need to specify the list of asset ids.  This can be specified as a csv file or as a solr index url.
 
+### Current asset metadata format (v0.2)
+
+Each asset will have a set of various data associated with it (different views of the given asset).
+For instance, a model can have associated with it the following types of data:
+```
+  mesh: 3D surface mesh representing the geometry and material of the model
+  segment: A segmentation of the 3D mesh geometry into parts or regions
+  voxel: Voxelization of the 3D mesh geometry into little voxels
+  image: screenshots/renderings of the model
+  video: recorded videos of the model
+```
+
+To accommodate the different types of data, the metadata format support specifying the data associated with each type in one of the following ways:
+1. A flat array with the `dataType` specified for each element
+```
+  "data": [{
+    "name": "ply",
+    "format": "ply",
+    "dataType": "mesh",
+    "path": ...
+  },
+  {
+    "name": "surfaces",
+    "dataType": "segment",
+    "path": ... 
+  }]
+```
+2. A object keyed by the type
+This allows for data of the same type to be grouped together and for `defaultOptions` to be specified for each type.
+If there are no `defaultOptions` for the type, the `data` field can be directly specified as an array.
+```
+  "dataTypes": {
+    // Specifying default mesh options (used when loading the mesh)
+    "mesh": {
+       "defaultOptions": {
+          ...
+       },
+       "data": [{
+          "name": "ply",
+          "format": "ply",
+          "path": ...
+       }]
+    },
+    // Specifying "data" array directly
+    "segment": [{
+       "name": "surfaces",
+       "path": ...
+    }]
+  }
+```
+
+### Asset metadata format v0.1
+
+The older asset metadata format (used for the ScanNet annotation tools) assumed that the primary assets data was a mesh, and used names of the field to identify the type of the data.  This limited the different versions for a particular data type (for instance, the set of voxels that were associated with an asset).
+
 Example metadata json file (old)
 ```
 {
@@ -48,56 +103,3 @@ Example metadata json file (old)
 }
 ```
 
-### Planned asset reorg 
-
-Each asset will have a set of various data associated with it (different views of the given asset).
-
-To accommodate the different types of data, the metadata format will be reorganized as described below.
-
-For instance, a model can have associated with it the following types of data:
-```
-  mesh: 3D surface mesh representing the geometry and material of the model
-  segment: A segmentation of the 3D mesh geometry into parts or regions
-  voxel: Voxelization of the 3D mesh geometry into little voxels
-  image: screenshots/renderings of the model
-  video: recorded videos of the model
-```
-
-The data can be specified in one of the following ways:
-1. A flat array with the `dataType` specified for each element
-```
-  "data": [{
-    "name": "ply",
-    "format": "ply",
-    "dataType": "mesh",
-    "path": ...
-  },
-  {
-    "name": "surfaces",
-    "dataType": "segment",
-    "path": ... 
-  }]
-```
-2. A object keyed by the type
-This allows for data of the same type to be grouped together and for `defaultOptions` to be specified for each type.
-If there are no `defaultOptions` for the type, the `data` field can be directly specified as an array.
-```
-  "dataTypes": {
-    // Specifying default mesh options (used when loading the mesh)
-    "mesh": {
-       "defaultOptions": {
-          ...
-       },
-       "data": [{
-          "name": "ply",
-          "format": "ply",
-          "path": ...
-       }]
-    },
-    // Specifying "data" array directly
-    "segment": [{
-       "name": "surfaces",
-       "path": ...
-    }]
-  }
-```
