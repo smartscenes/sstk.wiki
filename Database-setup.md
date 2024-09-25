@@ -41,7 +41,7 @@ mysql -u username -p dbname
 
 2. Run [`scripts/db/create_annotation_tables.sql`](../blob/master/scripts/db/create_annotation_tables.sql) to create tables for annotation
 ```
-  # in mysql prompt
+  # run the script in the mysql prompt
   mysql> source scripts/db/create_annotation_tables.sql
 ```
 
