@@ -20,7 +20,7 @@ MacOS
 ```
 
 
-2. Setup an account with username/password and database that you will use for the annotations
+2. Setup an account with username/password and database that you will use for the annotations (substitute appropriate name for `dbname`, `username` and `password`.
 ```
   sudo mysql -u root -p
   CREATE DATABASE dbname;
