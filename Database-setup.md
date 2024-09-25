@@ -11,13 +11,17 @@ Ubuntu 14.04, 16.04, [18.04](https://www.digitalocean.com/community/tutorials/ho
 ```
 
 MacOS
+
+To install mysql:
+```
+   brew install mysql
+```
+
+Alterative, to install mariadb:
 ```
    brew install mariadb
 ```
 
-```
-   brew install mysql
-```
 
 
 2. Setup an account with username/password and database that you will use for the annotations (substitute appropriate name for `dbname`, `username` and `password`.
