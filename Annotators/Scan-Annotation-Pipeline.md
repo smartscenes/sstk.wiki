@@ -32,7 +32,7 @@ The input is a reconstruction scan `.ply` that has been pre-segmented.
 
 If you have a ply format mesh of the scan, use the [ScanNet Segmentator](https://github.com/ScanNet/ScanNet/tree/master/Segmentator) to create a vertex-based segmentation using Felzenswalb and Huttenlocher's [*Graph Based Image Segmentation*](https://cs.brown.edu/~pff/segment/index.html) algorithm on computed mesh normals.
 
-Once you have those, you can update the `Basic` metadata json example to point to them (see `formats[0].path` and `surfaces.file`).  The asset should be ready for semantic segmentation annotation.
+Once you have those, you can update the [`Basic`](Preparing-assets-for-annotation#basic) metadata json example to point to them (see `formats[0].path` and `surfaces.file`).  The asset should be ready for semantic segmentation annotation.
 
 You also need to update [server/proj/scannet/tasks/segment_annotation/default.config.yml](../blob/master/server/proj/scannet/tasks/segment_annotation/default.config.yml) to point to the assets you want to annotate by updating the following fields:
 ```
