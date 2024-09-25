@@ -29,7 +29,7 @@ Alternative, to install mariadb:
   sudo mysql -u root -p
   CREATE DATABASE dbname;
   CREATE USER 'username'@'localhost' IDENTIFIED BY 'password';  
-  GRANT ALL PRIVILEGES ON dbname.* TO 'username'@'localhost' IDENTIFIED BY 'password';
+  GRANT ALL PRIVILEGES ON dbname.* TO 'username'@'localhost';
 ```
 
 
