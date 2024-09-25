@@ -59,7 +59,7 @@ If there are no `defaultOptions` for the type, the `data` field can be directly 
 
 The older asset metadata format (used for the ScanNet annotation tools) assumed that the primary assets data was a mesh, and used names of the field to identify the type of the data.  This limited the different versions for a particular data type (for instance, the set of voxels that were associated with an asset).
 
-Example metadata json file (old)
+Example metadata v0.1 json file 
 ```
 {
   "source": "xxx",
