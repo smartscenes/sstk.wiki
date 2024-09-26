@@ -5,7 +5,9 @@ Regardless of what you are trying to annotate, the most important step is to mak
    One way to do this is to put your assets under
       `server/static/assets/<yourassetname>`
 
-   Your assets are then accessible at http://localhost:8010/resources/assets/<yourassetname>
+   Your assets are then accessible at http://localhost:8010/resources/assets/<yourassetname>.
+
+   Note that everything other `server/static/` is accessible via `http://localhost:8010/`.  However, depending on what you have setup in your `server/app/routes/proxy-rules.js` file, other routes may take precedences.  We use the `http://localhost:8010/resources/` paths to point directly to `server/static/`.
 
    A logical way to organize your assets is by asset id.  For example, for the semantic segmentation task you will need a input scan (`.ply`), an over-segmentation (`.segs.json`), and a possible screenshot to preview your asset (`.png`).  They can be organized as follows:
    ```
